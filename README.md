@@ -13,5 +13,21 @@ packages=(azure httpfs webbed zipfs)
 for package in "${packages[@]}"; do
   cp "$HOME/Downloads/${package}.duckdb_extension.gz" "$HOME/Documents/repos/git/thumbert/carrie/assets/"
 done
-
 ```
+
+Unzip the extension source files 
+```bash
+cd carrie/assets
+cp -R ./* C:/Temp
+gunzip httpfs.duckdb_extension.gz
+```
+
+Some of the community extensions are not signed. Open DuckDB in unsigned mode to install them. 
+```bash
+duckdb -unsigned
+INSTALL 'C:\Temp\httpfs.duckdb_extension';
+INSTALL 'C:\Temp\zipfs.duckdb_extension';
+.exit
+```
+
+
